@@ -76,7 +76,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
             @if($profile?->avatar)
                 <img
-                    src="{{ '/storage/' . ltrim($profile->avatar, '/') }}"
+                    src="{{ '/media/' . ltrim($profile->avatar, '/') }}"
                     alt="{{ $profile->name }}"
                     width="84"
                     height="84"
@@ -552,7 +552,7 @@
                     >
                         <div class="aspect-[4/3] w-full overflow-hidden rounded-[6px] border border-[var(--border)] bg-[var(--bg)]">
                             <img
-                                src="{{ '/storage/' . ltrim($cert->image, '/') }}"
+                                src="{{ '/media/' . ltrim($cert->image, '/') }}"
                                 alt="{{ $cert->title }}"
                                 loading="lazy"
                                 class="h-full w-full object-contain"

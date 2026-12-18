@@ -87,8 +87,8 @@ it('validates and stores contact form submissions and blocks honeypot', function
     ])->assertSessionHasErrors('website');
 });
 
-it('serves certificate images via /storage fallback route', function () {
+it('serves certificate images via /media route', function () {
     $cert = Certificate::published()->firstOrFail();
-    $this->get('/storage/'.ltrim($cert->image, '/'))
+    $this->get('/media/'.ltrim($cert->image, '/'))
         ->assertOk();
 });

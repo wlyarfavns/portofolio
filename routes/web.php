@@ -29,7 +29,7 @@ Route::get('/sitemap.xml', [SystemController::class, 'sitemap'])->name('system.s
 
 Route::feeds();
 
-Route::get('/storage/{path}', function (string $path) {
+Route::get('/media/{path}', function (string $path) {
     $baseDir = realpath(storage_path('app/public'));
     $target = $baseDir ? realpath($baseDir.DIRECTORY_SEPARATOR.$path) : false;
 

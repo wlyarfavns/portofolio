@@ -91,10 +91,10 @@
             <h2 class="font-mono text-[12px] uppercase tracking-wider text-[var(--muted)] mb-3">Screenshots</h2>
             <div class="grid grid-cols-1 gap-4">
                 @if($project->cover)
-                    <img src="{{ '/storage/' . ltrim($project->cover, '/') }}" alt="{{ $project->title }} cover" class="w-full rounded-[10px] border border-[var(--border)] object-cover">
+                    <img src="{{ '/media/' . ltrim($project->cover, '/') }}" alt="{{ $project->title }} cover" class="w-full rounded-[10px] border border-[var(--border)] object-cover">
                 @endif
                 @foreach($project->gallery ?? [] as $img)
-                    <img src="{{ '/storage/' . ltrim($img, '/') }}" alt="{{ $project->title }} screenshot" loading="lazy" class="w-full rounded-[10px] border border-[var(--border)] object-cover">
+                    <img src="{{ '/media/' . ltrim($img, '/') }}" alt="{{ $project->title }} screenshot" loading="lazy" class="w-full rounded-[10px] border border-[var(--border)] object-cover">
                 @endforeach
             </div>
         </x-block>

@@ -34,15 +34,17 @@ class PortfolioSeeder extends Seeder
                 'availability_status' => 'Open to work (Internship / Junior)',
                 'is_available' => true,
                 'verified' => true,
-                'resume_pdf' => null,
+                'resume_pdf' => 'resume/cv-willy-arif-avines.pdf',
             ]
         );
 
-        Experience::updateOrCreate(
-            ['company' => 'IT Solution', 'role' => 'Web Developer Intern (Laravel)'],
+        Experience::query()->delete();
+        $experiences = [
             [
+                'company' => 'IT Solution',
+                'role' => 'Web Developer Intern (Laravel)',
                 'kind' => 'internship',
-                'period' => 'PLACEHOLDER — Periode Magang',
+                'period' => '2026 — Present',
                 'started_at' => '2026-01-01',
                 'ended_at' => null,
                 'summary' => 'Sleman, Yogyakarta. Built a Laravel-based kajian information system featuring study schedules and nearest kajian venue discovery based on the user\'s location.',
@@ -50,32 +52,97 @@ class PortfolioSeeder extends Seeder
                 'tech' => ['Laravel', 'PHP', 'MySQL', 'Blade', 'Tailwind CSS'],
                 'is_current' => true,
                 'sort_order' => 1,
-            ]
-        );
-
-        Education::updateOrCreate(
-            ['institution' => 'Universitas Harkat Negeri', 'degree' => 'Teknik Informatika'],
+            ],
             [
-                'period' => '2023 — 2027',
-                'gpa' => null,
-                'notes' => 'Focused on web engineering, relational database design, and software development.',
-                'coursework' => ['Web Programming', 'Database Systems', 'Software Engineering', 'Algorithms & Data Structures'],
-                'sort_order' => 1,
-            ]
-        );
+                'company' => 'Vistoria.Photo',
+                'role' => 'Freelance Wedding Photographer',
+                'kind' => 'freelance',
+                'period' => '2026 — Present',
+                'started_at' => '2026-01-01',
+                'ended_at' => null,
+                'summary' => 'Documenting wedding events, coordinating with clients and team to match visual concepts, directing poses, and curating high-quality photo assets for editing.',
+                'contribution' => 'Managed end-to-end shooting workflow and selected final deliverables.',
+                'tech' => ['Photography', 'Visual Direction'],
+                'is_current' => true,
+                'sort_order' => 2,
+            ],
+            [
+                'company' => 'Brand Whatchout — Matahari Department Store',
+                'role' => 'Sales Promotion Boy (SPB)',
+                'kind' => 'parttime',
+                'period' => '2025',
+                'started_at' => '2025-01-01',
+                'ended_at' => '2025-12-31',
+                'summary' => 'Assisted customers with product selection, pricing information, and inquiries while coordinating with the store team for smooth service.',
+                'contribution' => 'Delivered direct customer communication and store-floor support.',
+                'tech' => ['Communication', 'Customer Service'],
+                'is_current' => false,
+                'sort_order' => 3,
+            ],
+            [
+                'company' => 'Himpunan Mahasiswa Teknik Informatika (HMPTI)',
+                'role' => 'Humas Internal',
+                'kind' => 'organization',
+                'period' => '2023 — 2025',
+                'started_at' => '2023-09-01',
+                'ended_at' => '2025-09-01',
+                'summary' => 'Managed internal communication between members and board, collaborated on study-community events, and bridged internal coordination.',
+                'contribution' => 'Maintained information flow and cross-division collaboration.',
+                'tech' => ['Public Relations', 'Teamwork'],
+                'is_current' => false,
+                'sort_order' => 4,
+            ],
+            [
+                'company' => 'UKM Rana 9 (Fotografi)',
+                'role' => 'Humas Eksternal',
+                'kind' => 'organization',
+                'period' => '2023 — 2025',
+                'started_at' => '2023-09-01',
+                'ended_at' => '2025-09-01',
+                'summary' => 'Built external partnerships across campus photography communities, served as official PIC for regional forums, and contributed as event documentation team.',
+                'contribution' => 'Expanded external network and represented UKM Rana 9 in external events.',
+                'tech' => ['External Relations', 'Documentation'],
+                'is_current' => false,
+                'sort_order' => 5,
+            ],
+        ];
+
+        foreach ($experiences as $exp) {
+            Experience::create($exp);
+        }
+
+        Education::query()->delete();
+        Education::create([
+            'institution' => 'Universitas Harkat Negeri',
+            'degree' => 'Sarjana Terapan Teknik Informatika (D4)',
+            'period' => 'September 2023 — Sekarang',
+            'gpa' => '3.48 / 4.0',
+            'notes' => 'Focused on Front-End Mobile & Web development, REST API integration, and AI-assisted applications.',
+            'coursework' => [
+                'Pemrograman Web',
+                'Pemrograman Mobile',
+                'Basis Data',
+                'Big Data',
+                'Computer Vision',
+                'Pengujian Perangkat Lunak',
+                'Rekayasa Perangkat Lunak',
+                'Kecerdasan Buatan',
+            ],
+            'sort_order' => 1,
+        ]);
 
         Project::updateOrCreate(
             ['slug' => 'crazyfans-umkm-profile'],
             [
                 'title' => 'Crazyfans — UMKM Screen Printing Profile & Ordering',
                 'kind' => 'pkm',
-                'role' => 'PLACEHOLDER — Peran di PKM',
+                'role' => 'Front-end Developer',
                 'started_at' => '2025-09-01',
                 'ended_at' => '2025-12-01',
-                'summary' => 'Company profile and remote ordering website built for Crazyfans, a custom t-shirt screen-printing UMKM, under the PKM program.',
+                'summary' => 'Responsive company profile and digital catalog website built for Crazyfans (t-shirt screen-printing UMKM) connected dynamically to MySQL.',
                 'problem' => 'Crazyfans previously relied on walk-in customers and word-of-mouth, making it hard for people outside the immediate area to browse services or place orders.',
-                'solution' => 'Built a clean web presence showcasing screen-printing catalogs, pricing context, and remote order inquiries so customers who cannot visit the shop in person can still order online.',
-                'impact' => null, // Intentionally null until real measured numbers are available
+                'solution' => 'Developed a responsive web catalog and connected the frontend structure cleanly to MySQL so services and pricing stay dynamic.',
+                'impact' => null,
                 'tech' => ['Laravel', 'PHP', 'MySQL', 'Blade', 'Tailwind CSS'],
                 'repo_url' => null,
                 'demo_url' => null,
@@ -107,18 +174,18 @@ class PortfolioSeeder extends Seeder
         );
 
         Project::updateOrCreate(
-            ['slug' => 'living-document-portfolio'],
+            ['slug' => 'simpul-wedding-planner'],
             [
-                'title' => 'Living Document — Personal Portfolio & Credentials Wall',
-                'kind' => 'personal',
-                'role' => 'Fullstack Developer',
-                'started_at' => '2026-12-01',
-                'ended_at' => null,
-                'summary' => 'Dark-minimal technical-document portfolio built with Laravel, Blade, Alpine.js, Tailwind CSS v4, and Filament admin panel.',
-                'problem' => 'Needed a fast, verifiable portfolio tailored for fresh-graduate Laravel roles where PKM case studies, internships, and certificates can be managed without editing code.',
-                'solution' => 'Built a single-column Living Document interface with a command palette, interactive Wall of Credentials, RSS/sitemap/llms.txt endpoints, and a Filament CMS.',
+                'title' => 'Simpul — Wedding Planner Mobile App',
+                'kind' => 'course',
+                'role' => 'Mobile Front-end Developer',
+                'started_at' => '2025-05-01',
+                'ended_at' => '2025-08-01',
+                'summary' => 'Cross-platform wedding planning mobile app built with Flutter and GetX, integrated with FastAPI backend and Face Recognition verification.',
+                'problem' => 'Needed a responsive mobile interface with secure user verification for wedding planning workflows.',
+                'solution' => 'Built modular Flutter UI with GetX state management and connected REST APIs to FastAPI including Face Recognition verification.',
                 'impact' => null,
-                'tech' => ['Laravel', 'Blade', 'Alpine.js', 'Tailwind CSS', 'Filament', 'SQLite'],
+                'tech' => ['Flutter', 'GetX', 'Figma', 'FastAPI', 'Face Recognition'],
                 'repo_url' => null,
                 'demo_url' => null,
                 'featured' => false,
@@ -127,21 +194,85 @@ class PortfolioSeeder extends Seeder
             ]
         );
 
+        Project::updateOrCreate(
+            ['slug' => 'mbege-nutrition-monitoring'],
+            [
+                'title' => 'Mbege — Pemantauan Program Makanan Bergizi',
+                'kind' => 'course',
+                'role' => 'Mobile Front-end Developer & AI Integrator',
+                'started_at' => '2025-09-01',
+                'ended_at' => '2025-12-01',
+                'summary' => 'Interactive nutrition monitoring mobile app built with Flutter, integrating Flask REST APIs, NLP Chatbot, and YOLO Computer Vision for KTP/student card detection.',
+                'problem' => 'Required an intuitive mobile interface capable of verifying identity cards automatically and assisting users via an AI chatbot.',
+                'solution' => 'Sliced Figma UI into Flutter components, wired JWT-authenticated Flask APIs, integrated NLP chatbot, and connected YOLO object detection during registration.',
+                'impact' => null,
+                'tech' => ['Flutter', 'Figma', 'Flask', 'SQLAlchemy', 'YOLO', 'Chatbot NLP'],
+                'repo_url' => null,
+                'demo_url' => null,
+                'featured' => false,
+                'sort_order' => 4,
+                'is_published' => true,
+            ]
+        );
+
+        Project::updateOrCreate(
+            ['slug' => 'kasir-pos-java'],
+            [
+                'title' => 'Kasir Point of Sales (POS)',
+                'kind' => 'course',
+                'role' => 'Front-end Developer',
+                'started_at' => '2024-09-01',
+                'ended_at' => '2024-12-01',
+                'summary' => 'Desktop Point of Sales GUI application built in Java (Swing/JavaFX) with cart management, automatic change calculation, and real-time stock updates.',
+                'problem' => 'Cashier operators needed an ergonomic desktop interface to speed up product lookup, cart calculation, and stock updates.',
+                'solution' => 'Designed an intuitive Java GUI connected to a local database for real-time catalog, pricing, and inventory updates.',
+                'impact' => null,
+                'tech' => ['Java', 'Java Swing', 'JavaFX', 'SQL'],
+                'repo_url' => null,
+                'demo_url' => null,
+                'featured' => false,
+                'sort_order' => 5,
+                'is_published' => true,
+            ]
+        );
+
+        Project::updateOrCreate(
+            ['slug' => 'siber-game-3d'],
+            [
+                'title' => 'Siber Game — 3D Time-Trial Racing',
+                'kind' => 'course',
+                'role' => 'Game Developer',
+                'started_at' => '2024-05-01',
+                'ended_at' => '2024-08-01',
+                'summary' => '3D time-trial car racing game built with Unity and C#, featuring vehicle physics, collision detection, level progression, UI, and audio integration.',
+                'problem' => 'Designed an interactive 3D racing loop with responsive controls and smooth frame pacing.',
+                'solution' => 'Implemented C# vehicle movement, collision handling, 3D assets, HUD UI, and performance optimization in Unity.',
+                'impact' => null,
+                'tech' => ['Unity', 'C#', '3D Game'],
+                'repo_url' => null,
+                'demo_url' => null,
+                'featured' => false,
+                'sort_order' => 6,
+                'is_published' => true,
+            ]
+        );
+
+        Skill::query()->delete();
         $skills = [
-            ['name' => 'Laravel', 'group' => 'Backend', 'status' => 'Used in project', 'sort_order' => 1],
-            ['name' => 'PHP 8.3+', 'group' => 'Backend', 'status' => 'Used in project', 'sort_order' => 2],
-            ['name' => 'REST API', 'group' => 'Backend', 'status' => 'Used in project', 'sort_order' => 3],
-            ['name' => 'Filament', 'group' => 'Backend', 'status' => 'Used in project', 'sort_order' => 4],
-            ['name' => 'Blade', 'group' => 'Frontend', 'status' => 'Used in project', 'sort_order' => 1],
-            ['name' => 'Alpine.js', 'group' => 'Frontend', 'status' => 'Used in project', 'sort_order' => 2],
+            ['name' => 'Flutter & Dart', 'group' => 'Frontend', 'status' => 'Used in project', 'sort_order' => 1],
+            ['name' => 'Laravel & Blade', 'group' => 'Frontend', 'status' => 'Used in project', 'sort_order' => 2],
             ['name' => 'Tailwind CSS', 'group' => 'Frontend', 'status' => 'Used in project', 'sort_order' => 3],
-            ['name' => 'JavaScript', 'group' => 'Frontend', 'status' => 'Used in project', 'sort_order' => 4],
+            ['name' => 'JavaScript & Alpine.js', 'group' => 'Frontend', 'status' => 'Used in project', 'sort_order' => 4],
+            ['name' => 'PHP', 'group' => 'Backend', 'status' => 'Used in project', 'sort_order' => 1],
+            ['name' => 'Python (Flask & FastAPI)', 'group' => 'Backend', 'status' => 'Used in project', 'sort_order' => 2],
+            ['name' => 'REST API & JWT', 'group' => 'Backend', 'status' => 'Used in project', 'sort_order' => 3],
+            ['name' => 'AI Integration (YOLO, NLP)', 'group' => 'Backend', 'status' => 'Used in project', 'sort_order' => 4],
             ['name' => 'MySQL', 'group' => 'Database', 'status' => 'Used in project', 'sort_order' => 1],
-            ['name' => 'SQLite', 'group' => 'Database', 'status' => 'Used in project', 'sort_order' => 2],
-            ['name' => 'Eloquent ORM', 'group' => 'Database', 'status' => 'Used in project', 'sort_order' => 3],
+            ['name' => 'MongoDB', 'group' => 'Database', 'status' => 'Used in project', 'sort_order' => 2],
+            ['name' => 'SQLite & SQLAlchemy', 'group' => 'Database', 'status' => 'Used in project', 'sort_order' => 3],
             ['name' => 'Git & GitHub', 'group' => 'Tools', 'status' => 'Used in project', 'sort_order' => 1],
-            ['name' => 'Composer & Vite', 'group' => 'Tools', 'status' => 'Used in project', 'sort_order' => 2],
-            ['name' => 'Pest Testing', 'group' => 'Tools', 'status' => 'Learning', 'sort_order' => 3],
+            ['name' => 'Figma & Vercel', 'group' => 'Tools', 'status' => 'Used in project', 'sort_order' => 2],
+            ['name' => 'Unity (C#) & Java', 'group' => 'Tools', 'status' => 'Used in project', 'sort_order' => 3],
         ];
 
         foreach ($skills as $skill) {

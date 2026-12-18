@@ -16,8 +16,9 @@ class ImageProcessor
         }
 
         $disk = Storage::disk('public');
+        $webpRelative = preg_replace('/\.[^.]+$/', '.webp', $relativePath);
         if (! $disk->exists($relativePath)) {
-            return $relativePath;
+            return $disk->exists($webpRelative) ? $webpRelative : $relativePath;
         }
 
         $fullPath = $disk->path($relativePath);

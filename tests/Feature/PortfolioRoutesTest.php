@@ -86,3 +86,9 @@ it('validates and stores contact form submissions and blocks honeypot', function
         'website' => 'http://spam.com',
     ])->assertSessionHasErrors('website');
 });
+
+it('serves certificate images via /storage fallback route', function () {
+    $cert = Certificate::published()->firstOrFail();
+    $this->get('/storage/'.ltrim($cert->image, '/'))
+        ->assertOk();
+});

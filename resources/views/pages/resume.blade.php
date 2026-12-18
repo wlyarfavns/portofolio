@@ -15,7 +15,7 @@
             <div class="flex flex-wrap items-center gap-2">
                 @if($profile?->resume_pdf)
                     <a
-                        href="{{ Storage::disk('public')->url($profile->resume_pdf) }}"
+                        href="{{ '/storage/' . ltrim($profile->resume_pdf, '/') }}"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="inline-flex min-h-[40px] items-center gap-1.5 rounded-[6px] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 font-mono text-[12px] text-[var(--fg)] hover:border-[var(--accent)]"
@@ -23,7 +23,7 @@
                         Open PDF &#8599;
                     </a>
                     <a
-                        href="{{ Storage::disk('public')->url($profile->resume_pdf) }}"
+                        href="{{ '/storage/' . ltrim($profile->resume_pdf, '/') }}"
                         download
                         class="inline-flex min-h-[40px] items-center gap-1.5 rounded-[6px] bg-[var(--fg)] px-3 py-2 font-mono text-[12px] font-medium text-[var(--bg)] hover:opacity-90"
                     >
@@ -43,7 +43,7 @@
         @if($profile?->resume_pdf)
             <div class="mt-6 overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--surface)]">
                 <iframe
-                    src="{{ Storage::disk('public')->url($profile->resume_pdf) }}"
+                    src="{{ '/storage/' . ltrim($profile->resume_pdf, '/') }}"
                     title="Resume PDF preview"
                     class="h-[520px] sm:h-[680px] w-full"
                 ></iframe>

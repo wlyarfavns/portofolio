@@ -28,3 +28,14 @@ Route::get('/llms.txt', [SystemController::class, 'llms'])->name('system.llms');
 Route::get('/sitemap.xml', [SystemController::class, 'sitemap'])->name('system.sitemap');
 
 Route::feeds();
+
+Route::get('/storage/{path}', function (string $path) {
+    $baseDir = realpath(storage_path('app/public'));
+    $target = $baseDir ? realpath($baseDir.DIRECTORY_SEPARATOR.$path) : false;
+
+    abort_unless($target && str_starts_with($target, $baseDir.DIRECTORY_SEPARATOR) && is_file($target), 404);
+
+    return response()->file($target, [
+        'Cache-Control' => 'public, max-age=31536000',
+    ]);
+})->where('path', '.*');

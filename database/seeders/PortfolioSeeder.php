@@ -1,0 +1,539 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Certificate;
+use App\Models\Education;
+use App\Models\Experience;
+use App\Models\Link;
+use App\Models\Post;
+use App\Models\Profile;
+use App\Models\Project;
+use App\Models\Skill;
+use App\Support\ImageProcessor;
+use Illuminate\Database\Seeder;
+
+class PortfolioSeeder extends Seeder
+{
+    public function run(): void
+    {
+        Profile::updateOrCreate(
+            ['id' => 1],
+            [
+                'name' => 'Willy Arif Avines',
+                'handle' => 'willy.dev',
+                'role' => 'Web Developer (Laravel)',
+                'graduation_label' => 'Class of 2027',
+                'avatar' => null,
+                'summary' => "I am Willy Arif Avines, an Informatics Engineering student at Universitas Harkat Negeri (Class of 2027) focused on building maintainable web applications with Laravel.\n\nMy practical experience includes developing a digital profile and remote ordering website for Crazyfans (an UMKM screen-printing business) through the PKM program, as well as building a Laravel-based kajian schedule and nearest-location system during my internship at IT Solution in Sleman, Yogyakarta.\n\nI am currently open to internship and junior Web Developer (Laravel) opportunities where I can ship reliable backend features, clean Blade interfaces, and well-tested code.",
+                'city' => 'Tegal / Yogyakarta, Indonesia',
+                'email' => 'willy.placeholder@example.com',
+                'phone' => '+6280000000000',
+                'domain' => 'willyarif.dev',
+                'whatsapp_url' => 'https://wa.me/6280000000000',
+                'availability_status' => 'Open to work (Internship / Junior)',
+                'is_available' => true,
+                'verified' => true,
+                'resume_pdf' => null,
+            ]
+        );
+
+        Experience::updateOrCreate(
+            ['company' => 'IT Solution', 'role' => 'Web Developer Intern (Laravel)'],
+            [
+                'kind' => 'internship',
+                'period' => 'PLACEHOLDER — Periode Magang',
+                'started_at' => '2026-01-01',
+                'ended_at' => null,
+                'summary' => 'Sleman, Yogyakarta. Built a Laravel-based kajian information system featuring study schedules and nearest kajian venue discovery based on the user\'s location.',
+                'contribution' => 'Designed database schema, implemented schedule management, and built location-aware nearest-venue filtering in Laravel.',
+                'tech' => ['Laravel', 'PHP', 'MySQL', 'Blade', 'Tailwind CSS'],
+                'is_current' => true,
+                'sort_order' => 1,
+            ]
+        );
+
+        Education::updateOrCreate(
+            ['institution' => 'Universitas Harkat Negeri', 'degree' => 'Teknik Informatika'],
+            [
+                'period' => '2023 — 2027',
+                'gpa' => null,
+                'notes' => 'Focused on web engineering, relational database design, and software development.',
+                'coursework' => ['Web Programming', 'Database Systems', 'Software Engineering', 'Algorithms & Data Structures'],
+                'sort_order' => 1,
+            ]
+        );
+
+        Project::updateOrCreate(
+            ['slug' => 'crazyfans-umkm-profile'],
+            [
+                'title' => 'Crazyfans — UMKM Screen Printing Profile & Ordering',
+                'kind' => 'pkm',
+                'role' => 'PLACEHOLDER — Peran di PKM',
+                'started_at' => '2025-09-01',
+                'ended_at' => '2025-12-01',
+                'summary' => 'Company profile and remote ordering website built for Crazyfans, a custom t-shirt screen-printing UMKM, under the PKM program.',
+                'problem' => 'Crazyfans previously relied on walk-in customers and word-of-mouth, making it hard for people outside the immediate area to browse services or place orders.',
+                'solution' => 'Built a clean web presence showcasing screen-printing catalogs, pricing context, and remote order inquiries so customers who cannot visit the shop in person can still order online.',
+                'impact' => null, // Intentionally null until real measured numbers are available
+                'tech' => ['Laravel', 'PHP', 'MySQL', 'Blade', 'Tailwind CSS'],
+                'repo_url' => null,
+                'demo_url' => null,
+                'featured' => true,
+                'sort_order' => 1,
+                'is_published' => true,
+            ]
+        );
+
+        Project::updateOrCreate(
+            ['slug' => 'kajian-locator-laravel'],
+            [
+                'title' => 'Kajian Schedule & Nearest Venue System',
+                'kind' => 'internship',
+                'role' => 'Laravel Developer Intern',
+                'started_at' => '2026-01-01',
+                'ended_at' => null,
+                'summary' => 'Laravel web application developed during internship at IT Solution (Sleman, Yogyakarta) to list kajian schedules and find the nearest venue from the user\'s position.',
+                'problem' => 'Attendees struggled to find up-to-date kajian schedules and identify which nearby venues were closest to their current location.',
+                'solution' => 'Implemented a structured schedule directory paired with geolocation/distance calculation to surface the nearest kajian locations cleanly.',
+                'impact' => null,
+                'tech' => ['Laravel', 'PHP', 'MySQL', 'Alpine.js', 'Tailwind CSS'],
+                'repo_url' => null,
+                'demo_url' => null,
+                'featured' => true,
+                'sort_order' => 2,
+                'is_published' => true,
+            ]
+        );
+
+        Project::updateOrCreate(
+            ['slug' => 'living-document-portfolio'],
+            [
+                'title' => 'Living Document — Personal Portfolio & Credentials Wall',
+                'kind' => 'personal',
+                'role' => 'Fullstack Developer',
+                'started_at' => '2026-12-01',
+                'ended_at' => null,
+                'summary' => 'Dark-minimal technical-document portfolio built with Laravel, Blade, Alpine.js, Tailwind CSS v4, and Filament admin panel.',
+                'problem' => 'Needed a fast, verifiable portfolio tailored for fresh-graduate Laravel roles where PKM case studies, internships, and certificates can be managed without editing code.',
+                'solution' => 'Built a single-column Living Document interface with a command palette, interactive Wall of Credentials, RSS/sitemap/llms.txt endpoints, and a Filament CMS.',
+                'impact' => null,
+                'tech' => ['Laravel', 'Blade', 'Alpine.js', 'Tailwind CSS', 'Filament', 'SQLite'],
+                'repo_url' => null,
+                'demo_url' => null,
+                'featured' => false,
+                'sort_order' => 3,
+                'is_published' => true,
+            ]
+        );
+
+        $skills = [
+            ['name' => 'Laravel', 'group' => 'Backend', 'status' => 'Used in project', 'sort_order' => 1],
+            ['name' => 'PHP 8.3+', 'group' => 'Backend', 'status' => 'Used in project', 'sort_order' => 2],
+            ['name' => 'REST API', 'group' => 'Backend', 'status' => 'Used in project', 'sort_order' => 3],
+            ['name' => 'Filament', 'group' => 'Backend', 'status' => 'Used in project', 'sort_order' => 4],
+            ['name' => 'Blade', 'group' => 'Frontend', 'status' => 'Used in project', 'sort_order' => 1],
+            ['name' => 'Alpine.js', 'group' => 'Frontend', 'status' => 'Used in project', 'sort_order' => 2],
+            ['name' => 'Tailwind CSS', 'group' => 'Frontend', 'status' => 'Used in project', 'sort_order' => 3],
+            ['name' => 'JavaScript', 'group' => 'Frontend', 'status' => 'Used in project', 'sort_order' => 4],
+            ['name' => 'MySQL', 'group' => 'Database', 'status' => 'Used in project', 'sort_order' => 1],
+            ['name' => 'SQLite', 'group' => 'Database', 'status' => 'Used in project', 'sort_order' => 2],
+            ['name' => 'Eloquent ORM', 'group' => 'Database', 'status' => 'Used in project', 'sort_order' => 3],
+            ['name' => 'Git & GitHub', 'group' => 'Tools', 'status' => 'Used in project', 'sort_order' => 1],
+            ['name' => 'Composer & Vite', 'group' => 'Tools', 'status' => 'Used in project', 'sort_order' => 2],
+            ['name' => 'Pest Testing', 'group' => 'Tools', 'status' => 'Learning', 'sort_order' => 3],
+        ];
+
+        foreach ($skills as $skill) {
+            Skill::updateOrCreate(
+                ['name' => $skill['name'], 'group' => $skill['group']],
+                $skill
+            );
+        }
+
+        Certificate::where('slug', 'like', 'placeholder-%')->delete();
+
+        $certificates = [
+            [
+                'slug' => 'huawei-cloud-advanced',
+                'title' => 'Cloud Advanced: Architecture and Technologies',
+                'issuer' => 'Huawei ICT Academy',
+                'category' => 'cloud',
+                'issue_date' => '2025-11-21',
+                'credential_id' => 'EBG20251121000175',
+                'image' => 'certificates/huawei-cloud-advanced.png',
+                'skills' => ['Cloud Architecture', 'Cloud Computing'],
+                'description' => 'Completed study and exam for Huawei ICT Academy Cloud Advanced: Architecture and Technologies.',
+                'featured' => true,
+            ],
+            [
+                'slug' => 'huawei-hcia-big-data-v35',
+                'title' => 'HCIA-Big Data V3.5 Course',
+                'issuer' => 'Huawei ICT Academy',
+                'category' => 'ai',
+                'issue_date' => '2025-11-20',
+                'credential_id' => 'EBG20251120000121',
+                'image' => 'certificates/huawei-hcia-big-data-v35.png',
+                'skills' => ['Big Data', 'HCIA'],
+                'description' => 'Completed study and exam for HCIA-Big Data V3.5 Course at Huawei ICT Academy.',
+                'featured' => true,
+            ],
+            [
+                'slug' => 'huawei-overview-of-ai',
+                'title' => 'Overview of AI',
+                'issuer' => 'Huawei Talent',
+                'category' => 'ai',
+                'issue_date' => '2025-05-24',
+                'credential_id' => 'ICT20250524052623',
+                'image' => 'certificates/huawei-overview-of-ai.png',
+                'skills' => ['Artificial Intelligence', 'ML Basics'],
+                'description' => 'Completed study and exam for Overview of AI at Huawei Talent.',
+                'featured' => true,
+            ],
+            [
+                'slug' => 'huawei-data-management-analysis',
+                'title' => 'Data Management and Analysis (CRA Training Program)',
+                'issuer' => 'Huawei ICT Academy',
+                'category' => 'ai',
+                'issue_date' => '2025-06-23',
+                'credential_id' => 'ICTCRA20250623000058',
+                'image' => 'certificates/huawei-data-management-analysis.png',
+                'skills' => ['Data Management', 'Data Analysis'],
+                'description' => 'Completed study and exam for Data Management and Analysis (CRA Training Program).',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'huawei-computer-network',
+                'title' => 'Computer Network',
+                'issuer' => 'Huawei Talent',
+                'category' => 'cloud',
+                'issue_date' => '2025-05-24',
+                'credential_id' => 'ICT20250524000254',
+                'image' => 'certificates/huawei-computer-network.png',
+                'skills' => ['Computer Network', 'Networking'],
+                'description' => 'Completed study and exam for Computer Network at Huawei Talent.',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'huawei-computer-networks-cra',
+                'title' => 'Computer Networks (CRA Training Program)',
+                'issuer' => 'Huawei Talent',
+                'category' => 'cloud',
+                'issue_date' => '2025-05-24',
+                'credential_id' => 'ICTCRA20250524000254',
+                'image' => 'certificates/huawei-computer-networks-cra.png',
+                'skills' => ['Computer Networks', 'CRA'],
+                'description' => 'Completed study and exam for Computer Networks (CRA Training Program).',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'huawei-algorithm-program-design',
+                'title' => 'Algorithm and Program Design',
+                'issuer' => 'Huawei Talent Online',
+                'category' => 'other',
+                'issue_date' => '2024-07-26',
+                'credential_id' => 'ICT20240726000239',
+                'image' => 'certificates/huawei-algorithm-program-design.png',
+                'skills' => ['Algorithms', 'Program Design'],
+                'description' => 'Completed course assessment for Algorithm and Program Design at Huawei Talent Online.',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'huawei-python-programming-basics',
+                'title' => 'Python Programming Basics',
+                'issuer' => 'Huawei Talent Online',
+                'category' => 'other',
+                'issue_date' => '2024-07-26',
+                'credential_id' => 'ICT20240726000239',
+                'image' => 'certificates/huawei-python-programming-basics.png',
+                'skills' => ['Python', 'Programming'],
+                'description' => 'Completed course assessment for Python Programming Basics at Huawei Talent Online.',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'huawei-hcie-big-data-mining',
+                'title' => 'HCIE-Big Data-Data Mining',
+                'issuer' => 'Huawei Talent Online',
+                'category' => 'ai',
+                'issue_date' => '2024-06-13',
+                'credential_id' => 'EBG20240613000227',
+                'image' => 'certificates/huawei-hcie-big-data-mining.png',
+                'skills' => ['Big Data', 'Data Mining'],
+                'description' => 'Completed online course assessment for HCIE-Big Data-Data Mining.',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'hmpti-workshop-mobile-2025',
+                'title' => 'National IT Workshop "Mobile Development" (INVOFEST 2025)',
+                'issuer' => 'HMPTI Universitas Harkat Negeri',
+                'category' => 'mobile',
+                'issue_date' => '2025-11-25',
+                'credential_id' => '651.25/HMPTI.KMUHN/XI/2025',
+                'image' => 'certificates/hmpti-workshop-mobile-2025.jpg',
+                'skills' => ['Mobile Development', 'Workshop'],
+                'description' => 'Participant in National IT Workshop "Mobile Development" at Informatics Vocational Festival (INVOFEST) 2025.',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'hmpti-panitia-invofest-2025',
+                'title' => 'Panitia Divisi Perlengkapan — INVOFEST 2025',
+                'issuer' => 'HMPTI Universitas Harkat Negeri',
+                'category' => 'organization',
+                'issue_date' => '2025-11-27',
+                'credential_id' => '882.25/HMPTI.KMUHN/XI/2025',
+                'image' => 'certificates/hmpti-panitia-invofest-2025.jpg',
+                'skills' => ['Event Operations', 'Teamwork'],
+                'description' => 'Organizing committee (Equipment Division) for Informatics Vocational Festival (INVOFEST) 2025.',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'hmpti-seminar-invofest-2025',
+                'title' => 'Seminar Nasional Informatics Vocational Festival (INVOFEST) 2025',
+                'issuer' => 'HMPTI Universitas Harkat Negeri',
+                'category' => 'other',
+                'issue_date' => '2025-11-27',
+                'credential_id' => '832.25/HMPTI.KMUHN/XI/2025',
+                'image' => 'certificates/hmpti-seminar-invofest-2025.jpg',
+                'skills' => ['IT Seminar', 'Informatics'],
+                'description' => 'Participant in National Seminar at INVOFEST 2025, Universitas Harkat Negeri.',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'himaprodi-ti-2025-2026',
+                'title' => 'Koor. Divisi Humas Internal Himaprodi D4 Teknik Informatika (2025/2026)',
+                'issuer' => 'Universitas Harkat Negeri',
+                'category' => 'organization',
+                'issue_date' => '2025-02-18',
+                'credential_id' => '381.22/PENGMHS.HN/III/2026',
+                'image' => 'certificates/himaprodi-ti-2025-2026.png',
+                'pdf' => 'certificates/pdfs/himaprodi-ti-2025-2026.pdf',
+                'skills' => ['Leadership', 'Public Relations'],
+                'description' => 'Award of appreciation as Coordinator of Internal Public Relations Division, Himaprodi D4 Teknik Informatika (2025/2026).',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'ukm-rana9-2025-2026',
+                'title' => 'Koor Humas Eksternal UKM Rana 9 (2025/2026)',
+                'issuer' => 'Universitas Harkat Negeri',
+                'category' => 'organization',
+                'issue_date' => '2025-02-18',
+                'credential_id' => '640.22/PENGMHS.HN/III/2026',
+                'image' => 'certificates/ukm-rana9-2025-2026.png',
+                'pdf' => 'certificates/pdfs/ukm-rana9-2025-2026.pdf',
+                'skills' => ['Leadership', 'External Relations'],
+                'description' => 'Award of appreciation as Coordinator of External Public Relations, UKM Rana 9 (2025/2026).',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'ormawa-hmpti-2024',
+                'title' => 'Divisi Humas Internal HIMAPRODI Teknik Informatika (2024/2025)',
+                'issuer' => 'Politeknik Harapan Bersama',
+                'category' => 'organization',
+                'issue_date' => '2025-02-18',
+                'credential_id' => '293.23/WD3.PHB/II/2025',
+                'image' => 'certificates/ormawa-hmpti-2024.png',
+                'pdf' => 'certificates/pdfs/ormawa-hmpti-2024.pdf',
+                'skills' => ['Public Relations', 'HMPTI'],
+                'description' => 'Award of appreciation for contribution in Internal Public Relations Division of HIMAPRODI Teknik Informatika (2024/2025).',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'ormawa-rana9-2024',
+                'title' => 'Humas Unit Kegiatan Mahasiswa Rana 9 (2024/2025)',
+                'issuer' => 'Politeknik Harapan Bersama',
+                'category' => 'organization',
+                'issue_date' => '2025-02-18',
+                'credential_id' => '339.23/WD3.PHB/II/2025',
+                'image' => 'certificates/ormawa-rana9-2024.png',
+                'pdf' => 'certificates/pdfs/ormawa-rana9-2024.pdf',
+                'skills' => ['Public Relations', 'UKM Rana 9'],
+                'description' => 'Award of appreciation for contribution in Public Relations of UKM Rana 9 (2024/2025).',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'rana9-panitia-ranafest-2024',
+                'title' => 'Panitia Pameran Akbar RanaFest VOL.II 2024',
+                'issuer' => 'UKM Rana 9 Politeknik Harapan Bersama',
+                'category' => 'organization',
+                'issue_date' => '2024-12-07',
+                'credential_id' => '042.23/UKM.RANA9.KMPHB/XII/2024',
+                'image' => 'certificates/rana9-panitia-ranafest-2024.jpg',
+                'skills' => ['Event Committee', 'Photography'],
+                'description' => 'Organizing committee for RanaFest VOL.II 2024 Grand Exhibition at Trasa Coworking Space.',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'lomba-fotografi-vocreation-2024',
+                'title' => 'Peserta Lomba Fotografi — Kompetisi Vocreation 2024 Tingkat Nasional',
+                'issuer' => 'Pelita Indonesia',
+                'category' => 'other',
+                'issue_date' => '2024-11-02',
+                'credential_id' => '030/Ext-Pelita/Vocreation/XI/2024',
+                'image' => 'certificates/lomba-fotografi-vocreation-2024.png',
+                'pdf' => 'certificates/pdfs/lomba-fotografi-vocreation-2024.pdf',
+                'skills' => ['Photography', 'National Competition'],
+                'description' => 'National-level Photography Competition participant at Vocreation Pelita Annual Talent Competition 2024.',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'rana9-panitia-mental-heart-2024',
+                'title' => 'Panitia Pameran Diksar "MENTAL HEART" 2024',
+                'issuer' => 'UKM Rana 9 Politeknik Harapan Bersama',
+                'category' => 'organization',
+                'issue_date' => '2024-08-18',
+                'credential_id' => '012.23/UKM.RANA9.KMPHB/VIII/2024',
+                'image' => 'certificates/rana9-panitia-mental-heart-2024.png',
+                'skills' => ['Committee', 'Exhibition'],
+                'description' => 'Organizing committee for "MENTAL HEART" exhibition by UKM Rana 9.',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'seminar-engineering-tefa-2024',
+                'title' => 'Seminar Engineering: Peranan Sistem dan Implementasi TEFA Menuju Era Society 5.0',
+                'issuer' => 'HMP D3 Teknik Mesin Politeknik Harapan Bersama',
+                'category' => 'other',
+                'issue_date' => '2024-07-30',
+                'credential_id' => '03/HMP.T.MESIN.KMPHB/VII/2024',
+                'image' => 'certificates/seminar-engineering-tefa-2024.png',
+                'pdf' => 'certificates/pdfs/seminar-engineering-tefa-2024.pdf',
+                'skills' => ['Engineering', 'Society 5.0'],
+                'description' => 'Participant in Engineering Seminar on TEFA system implementation towards Society 5.0.',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'silogy-expo-uiux-2024',
+                'title' => 'Peserta UI/UX — Silogy Expo National Competition 2024',
+                'issuer' => 'Silogy Expo (Sponsored by DomaiNesia)',
+                'category' => 'web',
+                'issue_date' => '2024-07-27',
+                'credential_id' => null,
+                'image' => 'certificates/silogy-expo-uiux-2024.png',
+                'pdf' => 'certificates/pdfs/silogy-expo-uiux-2024.pdf',
+                'skills' => ['UI/UX Design', 'Web Design'],
+                'description' => 'UI/UX participant in Silogy Expo National Competition themed "Teknologi & Sistem Informasi".',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'seminar-dunia-kerja-2024',
+                'title' => 'Seminar: Persiapan Diri untuk Memasuki Dunia Kerja',
+                'issuer' => 'Politeknik Harapan Bersama',
+                'category' => 'other',
+                'issue_date' => '2024-05-27',
+                'credential_id' => '0147.23/WD3.PHB/V/2024',
+                'image' => 'certificates/seminar-dunia-kerja-2024.png',
+                'pdf' => 'certificates/pdfs/seminar-dunia-kerja-2024.pdf',
+                'skills' => ['Career Readiness'],
+                'description' => 'Participant in career preparation seminar hosted by Student Affairs of Politeknik Harapan Bersama.',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'bssn-kesadaran-keamanan-siber',
+                'title' => 'Survei Kesadaran Keamanan Siber — Predikat Sangat Baik (97.5)',
+                'issuer' => 'Badan Siber dan Sandi Negara (BSSN)',
+                'category' => 'cloud',
+                'issue_date' => '2024-01-15',
+                'credential_id' => null,
+                'image' => 'certificates/bssn-kesadaran-keamanan-siber.png',
+                'pdf' => 'certificates/pdfs/bssn-kesadaran-keamanan-siber.pdf',
+                'skills' => ['Cybersecurity', 'Security Awareness'],
+                'description' => 'Achieved "Sangat Baik" (97.5/100) in BSSN Cybersecurity Awareness Survey (Technical 95, Social 100).',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'it-talkshow-invofest-2023',
+                'title' => 'IT Talkshow: Navigasi Karir di Era Digital (INVOFEST 2023)',
+                'issuer' => 'HMPTI Politeknik Harapan Bersama',
+                'category' => 'other',
+                'issue_date' => '2023-10-23',
+                'credential_id' => '791.23/HMPTI.KMPHB/X/2023',
+                'image' => 'certificates/it-talkshow-invofest-2023.png',
+                'pdf' => 'certificates/pdfs/it-talkshow-invofest-2023.pdf',
+                'skills' => ['IT Career', 'Talkshow'],
+                'description' => 'Participant in IT Talkshow "Navigasi Karir di Era Digital" at INVOFEST 2023.',
+                'featured' => false,
+            ],
+            [
+                'slug' => 'pkkmb-phb-2023',
+                'title' => 'Pengenalan Kehidupan Kampus Mahasiswa Baru (PKKMB) 2023',
+                'issuer' => 'Politeknik Harapan Bersama',
+                'category' => 'other',
+                'issue_date' => '2023-09-12',
+                'credential_id' => '1206.23/PHB/IX/2023',
+                'image' => 'certificates/pkkmb-phb-2023.png',
+                'pdf' => 'certificates/pdfs/pkkmb-phb-2023.pdf',
+                'skills' => ['Campus Orientation'],
+                'description' => 'Completed PKKMB 2023 student orientation program (8 hours 10 minutes).',
+                'featured' => false,
+            ],
+        ];
+
+        foreach ($certificates as $cert) {
+            $webpPath = ImageProcessor::toWebp($cert['image'], 1400, 84);
+
+            Certificate::updateOrCreate(
+                ['slug' => $cert['slug']],
+                array_merge($cert, [
+                    'image' => $webpPath,
+                    'is_published' => true,
+                ])
+            );
+        }
+
+        Post::updateOrCreate(
+            ['slug' => 'placeholder-building-kajian-locator-with-laravel'],
+            [
+                'title' => 'PLACEHOLDER: Membangun Pencari Lokasi Kajian Terdekat dengan Laravel',
+                'excerpt' => 'Catatan teknis merancang skema jadwal kajian dan perhitungan jarak lokasi terdekat di Laravel selama magang.',
+                'tag' => 'Laravel',
+                'reading_time' => 4,
+                'published_at' => now()->subDays(5),
+                'is_published' => true,
+                'body' => <<<'MD'
+## Konteks Masalah
+
+Saat membangun sistem informasi kajian di **IT Solution (Sleman, Yogyakarta)**, pengguna membutuhkan dua hal utama: jadwal kajian yang terstruktur dan kemampuan menemukan lokasi kajian terdekat dari posisi mereka saat ini.
+
+## Pendekatan Skema & Query
+
+Kita menyimpan koordinat `latitude` dan `longitude` pada tabel lokasi kajian, lalu menghitung jarak menggunakan formula Haversine langsung di query atau collection saat dataset masih berukuran menengah.
+
+```php
+$distance = 6371 * acos(
+    cos(deg2rad($userLat))
+    * cos(deg2rad($venueLat))
+    * cos(deg2rad($venueLng) - deg2rad($userLng))
+    + sin(deg2rad($userLat)) * sin(deg2rad($venueLat))
+);
+```
+
+## Pelajaran Utama
+
+1. Validasi input koordinat dan fallback ketika pengguna menolak izin lokasi browser.
+2. Indeks kolom tanggal jadwal agar query halaman utama tetap cepat.
+3. Pisahkan logika perhitungan jarak ke class helper agar mudah diuji dengan Pest.
+
+> Catatan: Ini adalah tulisan placeholder awal. Ganti atau tambah tulisan baru melalui panel admin `/admin`.
+MD,
+            ]
+        );
+
+        $links = [
+            ['label' => 'linkedin', 'url' => 'https://linkedin.com/in/placeholder-willy', 'group' => 'primary', 'handle' => 'PLACEHOLDER', 'sort_order' => 1],
+            ['label' => 'github', 'url' => 'https://github.com/placeholder-willy', 'group' => 'primary', 'handle' => 'PLACEHOLDER', 'sort_order' => 2],
+            ['label' => 'threads', 'url' => 'https://threads.net/@placeholder', 'group' => 'primary', 'handle' => 'PLACEHOLDER', 'sort_order' => 3],
+            ['label' => 'portfolio', 'url' => '/', 'group' => 'primary', 'handle' => 'willy.dev', 'sort_order' => 4],
+            ['label' => 'resume', 'url' => '/resume', 'group' => 'primary', 'handle' => 'pdf', 'sort_order' => 5],
+            ['label' => 'instagram', 'url' => 'https://instagram.com/placeholder', 'group' => 'secondary', 'handle' => null, 'sort_order' => 6],
+            ['label' => 'youtube', 'url' => 'https://youtube.com/@placeholder', 'group' => 'secondary', 'handle' => null, 'sort_order' => 7],
+            ['label' => 'mail', 'url' => 'mailto:willy.placeholder@example.com', 'group' => 'secondary', 'handle' => null, 'sort_order' => 8],
+            ['label' => 'whatsapp', 'url' => 'https://wa.me/6280000000000', 'group' => 'secondary', 'handle' => null, 'sort_order' => 9],
+        ];
+
+        foreach ($links as $link) {
+            Link::updateOrCreate(
+                ['label' => $link['label'], 'group' => $link['group']],
+                $link
+            );
+        }
+    }
+}

@@ -191,6 +191,18 @@ class PortfolioSeeder extends Seeder
                 'featured' => true,
             ],
             [
+                'slug' => 'huawei-ai-basic-overview-cra',
+                'title' => 'AI Basic: Overview of AI (CRA Training Program)',
+                'issuer' => 'Huawei Talent',
+                'category' => 'ai',
+                'issue_date' => '2025-05-24',
+                'credential_id' => 'ICTCRA20250524050088',
+                'image' => 'certificates/huawei-ai-basic-overview-cra.png',
+                'skills' => ['Artificial Intelligence', 'CRA'],
+                'description' => 'Completed study and exam for AI Basic: Overview of AI (CRA Training Program) at Huawei Talent.',
+                'featured' => false,
+            ],
+            [
                 'slug' => 'huawei-data-management-analysis',
                 'title' => 'Data Management and Analysis (CRA Training Program)',
                 'issuer' => 'Huawei ICT Academy',

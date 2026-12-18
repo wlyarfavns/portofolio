@@ -533,7 +533,7 @@ MD,
 
         $links = [
             ['label' => 'github', 'url' => 'https://github.com/wlyarfavns', 'group' => 'primary', 'handle' => '@wlyarfavns', 'sort_order' => 1],
-            ['label' => 'instagram', 'url' => 'https://instagram.com/wlyarfavns', 'group' => 'primary', 'handle' => '@wlyarfavns', 'sort_order' => 2],
+            ['label' => 'instagram', 'url' => 'https://www.instagram.com/willyarfavns/', 'group' => 'primary', 'handle' => '@willyarfavns', 'sort_order' => 2],
             ['label' => 'linkedin', 'url' => 'https://linkedin.com/in/placeholder-willy', 'group' => 'primary', 'handle' => 'PLACEHOLDER', 'sort_order' => 3],
             ['label' => 'portfolio', 'url' => '/', 'group' => 'primary', 'handle' => 'willy.dev', 'sort_order' => 4],
             ['label' => 'resume', 'url' => '/resume', 'group' => 'primary', 'handle' => 'pdf', 'sort_order' => 5],

@@ -22,15 +22,15 @@ class PortfolioSeeder extends Seeder
             [
                 'name' => 'Willy Arif Avines',
                 'handle' => 'willy.dev',
-                'role' => 'Web Developer (Laravel)',
+                'role' => 'Web/Apps Developer',
                 'graduation_label' => 'Class of 2027',
                 'avatar' => null,
-                'summary' => "I am Willy Arif Avines, an Informatics Engineering student at Universitas Harkat Negeri (Class of 2027) focused on building maintainable web applications with Laravel.\n\nMy practical experience includes developing a digital profile and remote ordering website for Crazyfans (an UMKM screen-printing business) through the PKM program, as well as building a Laravel-based kajian schedule and nearest-location system during my internship at IT Solution in Sleman, Yogyakarta.\n\nI am currently open to internship and junior Web Developer (Laravel) opportunities where I can ship reliable backend features, clean Blade interfaces, and well-tested code.",
-                'city' => 'Tegal / Yogyakarta, Indonesia',
-                'email' => 'willy.placeholder@example.com',
-                'phone' => '+6280000000000',
-                'domain' => 'willyarif.dev',
-                'whatsapp_url' => 'https://wa.me/6280000000000',
+                'summary' => "I am Willy Arif Avines, an Informatics Engineering student at Universitas Harkat Negeri (Class of 2027) focused on building maintainable web applications with Laravel.\n\nMy practical experience includes developing a digital profile and remote ordering website for Crazyfans (an UMKM screen-printing business) through the PKM program, as well as building a Laravel-based kajian schedule and nearest-location system during my internship at IT Solution in Sleman, Yogyakarta.\n\nI am currently open to internship and junior Web/Apps Developer opportunities where I can ship reliable backend features, clean Blade interfaces, and well-tested code.",
+                'city' => 'Tegal, Jawa Tengah, Indonesia',
+                'email' => 'willyarifavines25@gmail.com',
+                'phone' => '081997061759',
+                'domain' => null,
+                'whatsapp_url' => 'https://wa.me/6281997061759',
                 'availability_status' => 'Open to work (Internship / Junior)',
                 'is_available' => true,
                 'verified' => true,
@@ -529,16 +529,18 @@ MD,
             ]
         );
 
+        Link::query()->delete();
+
         $links = [
-            ['label' => 'linkedin', 'url' => 'https://linkedin.com/in/placeholder-willy', 'group' => 'primary', 'handle' => 'PLACEHOLDER', 'sort_order' => 1],
-            ['label' => 'github', 'url' => 'https://github.com/placeholder-willy', 'group' => 'primary', 'handle' => 'PLACEHOLDER', 'sort_order' => 2],
-            ['label' => 'threads', 'url' => 'https://threads.net/@placeholder', 'group' => 'primary', 'handle' => 'PLACEHOLDER', 'sort_order' => 3],
+            ['label' => 'github', 'url' => 'https://github.com/wlyarfavns', 'group' => 'primary', 'handle' => '@wlyarfavns', 'sort_order' => 1],
+            ['label' => 'instagram', 'url' => 'https://instagram.com/wlyarfavns', 'group' => 'primary', 'handle' => '@wlyarfavns', 'sort_order' => 2],
+            ['label' => 'linkedin', 'url' => 'https://linkedin.com/in/placeholder-willy', 'group' => 'primary', 'handle' => 'PLACEHOLDER', 'sort_order' => 3],
             ['label' => 'portfolio', 'url' => '/', 'group' => 'primary', 'handle' => 'willy.dev', 'sort_order' => 4],
             ['label' => 'resume', 'url' => '/resume', 'group' => 'primary', 'handle' => 'pdf', 'sort_order' => 5],
-            ['label' => 'instagram', 'url' => 'https://instagram.com/placeholder', 'group' => 'secondary', 'handle' => null, 'sort_order' => 6],
+            ['label' => 'threads', 'url' => 'https://threads.net/@placeholder', 'group' => 'secondary', 'handle' => null, 'sort_order' => 6],
             ['label' => 'youtube', 'url' => 'https://youtube.com/@placeholder', 'group' => 'secondary', 'handle' => null, 'sort_order' => 7],
-            ['label' => 'mail', 'url' => 'mailto:willy.placeholder@example.com', 'group' => 'secondary', 'handle' => null, 'sort_order' => 8],
-            ['label' => 'whatsapp', 'url' => 'https://wa.me/6280000000000', 'group' => 'secondary', 'handle' => null, 'sort_order' => 9],
+            ['label' => 'mail', 'url' => 'mailto:willyarifavines25@gmail.com', 'group' => 'secondary', 'handle' => null, 'sort_order' => 8],
+            ['label' => 'whatsapp', 'url' => 'https://wa.me/6281997061759', 'group' => 'secondary', 'handle' => null, 'sort_order' => 9],
         ];
 
         foreach ($links as $link) {

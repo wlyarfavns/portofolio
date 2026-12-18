@@ -24,7 +24,7 @@ class PortfolioSeeder extends Seeder
                 'handle' => 'willy.dev',
                 'role' => 'Web/Apps Developer',
                 'graduation_label' => 'Class of 2027',
-                'avatar' => null,
+                'avatar' => ImageProcessor::toWebp('profile/avatar.jpg', 400, 86),
                 'summary' => "I am Willy Arif Avines, an Informatics Engineering student at Universitas Harkat Negeri (Class of 2027) focused on building maintainable web applications with Laravel.\n\nMy practical experience includes developing a digital profile and remote ordering website for Crazyfans (an UMKM screen-printing business) through the PKM program, as well as building a Laravel-based kajian schedule and nearest-location system during my internship at IT Solution in Sleman, Yogyakarta.\n\nI am currently open to internship and junior Web/Apps Developer opportunities where I can ship reliable backend features, clean Blade interfaces, and well-tested code.",
                 'city' => 'Tegal, Jawa Tengah, Indonesia',
                 'email' => 'willyarifavines25@gmail.com',

@@ -141,7 +141,7 @@
         <ul class="space-y-2.5 text-[14px]">
             <li class="flex items-start gap-3">
                 <span class="font-mono text-[var(--muted)] select-none" aria-hidden="true">*</span>
-                <span class="text-[var(--fg)]">{{ $profile->role ?? 'Web Developer (Laravel)' }} &mdash; {{ $profile->graduation_label ?? 'Class of 2027' }}</span>
+                <span class="text-[var(--fg)]">{{ $profile->role ?? 'Web/Apps Developer' }}</span>
             </li>
             @if($profile?->city)
                 <li class="flex items-start gap-3">

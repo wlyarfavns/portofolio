@@ -751,31 +751,39 @@ MD,
             ],
             [
                 'slug' => 'sistem-hris-web-laravel',
-                'title' => 'HRIS System — Pengelolaan Data Karyawan Berbasis Web',
-                'excerpt' => 'Pengembangan sistem Human Resource Information System (HRIS) berbasis web saat magang untuk mendukung administrasi data karyawan.',
+                'title' => 'HRIS System — Platform Web & Mobile dengan Absensi Geolocation',
+                'excerpt' => 'Sistem HRIS dua platform (web 6 role & mobile 1 role karyawan) dengan pengaturan radius geolocation untuk absensi, pengajuan cuti, dan reimbursement.',
                 'tag' => 'Internship',
-                'reading_time' => 4,
+                'reading_time' => 5,
                 'published_at' => now()->subDays(2),
                 'body' => <<<'MD'
 ## Tentang Proyek
 
-**HRIS (Human Resource Information System)** adalah salah satu proyek sistem web yang saya kerjakan selama magang di **IT Solution (Sleman, Yogyakarta)** untuk membantu pengelolaan data dan administrasi sumber daya manusia secara terpusat.
+**HRIS (Human Resource Information System)** adalah proyek yang saya kerjakan selama magang di **IT Solution (Sleman, Yogyakarta)**. Sistem ini dibangun dalam **dua platform** yang saling terhubung, yaitu **Web** dan **Mobile**, untuk memudahkan pengelolaan data karyawan, absensi, hingga pengajuan administrasi harian.
 
-## Fokus Pengembangan
+## Versi Web (6 Role)
 
-- **Manajemen data karyawan** dalam satu sistem terstruktur.
-- **Pencatatan kehadiran & administrasi** agar mudah dipantau dan direkap.
-- **Antarmuka tabel dan form yang rapi** sehingga memudahkan tim admin bekerja sehari-hari.
+Sisi web digunakan oleh **6 role** berbeda seperti **HR**, **Finance**, **Supervisor**, dan role operasional lainnya sesuai kebutuhan hak akses masing-masing. Beberapa fokus utamanya:
+
+- **Manajemen data karyawan & hak akses** berdasarkan masing-masing role.
+- **Pengaturan geolocation & radius absensi** untuk menentukan titik lokasi kantor serta batas jarak absensi karyawan.
+- **Pemantauan kehadiran dan rekap administrasi** agar tim HR, Finance, dan Supervisor mudah melakukan pengecekan dan persetujuan pengajuan.
+
+## Versi Mobile (1 Role: Karyawan)
+
+Sisi mobile dibuat khusus untuk **1 role**, yaitu **Karyawan**, agar aktivitas harian bisa dilakukan langsung dari ponsel:
+
+- **Absensi berbasis geolocation** yang divalidasi mengikuti titik lokasi dan jarak radius absensi yang diatur dari panel web.
+- **Pengajuan mandiri** seperti *reimbursement*, cuti, dan pengajuan kebutuhan karyawan lainnya secara terstruktur.
 
 ## Stack Teknologi
 
-- Laravel & PHP
-- MySQL
-- Blade & Tailwind CSS
+- **Web & Backend API**: Laravel, PHP, MySQL, Blade & Tailwind CSS
+- **Mobile & Integrasi**: Aplikasi mobile karyawan yang terhubung ke backend melalui REST API serta validasi koordinat geolocation
 
 ## Pelajaran Utama
 
-Di sistem internal seperti HRIS, kerapian struktur database, validasi form, dan kejelasan pembagian hak akses jauh lebih penting dibanding efek visual yang berlebihan.
+Membangun satu ekosistem HRIS yang mencakup web multi-role dan aplikasi mobile karyawan mengajarkan pentingnya konsistensi aturan bisnis di backend—terutama soal pembagian hak akses (RBAC), validasi jarak geolocation, dan sinkronisasi status pengajuan antara karyawan dan tim penyetuju.
 MD,
             ],
         ];

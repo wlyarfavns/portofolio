@@ -624,67 +624,116 @@ class PortfolioSeeder extends Seeder
 
         Post::query()->delete();
 
-        Post::create([
-            'slug' => 'web-profile-pemesanan-online-crazyfans-tegal',
-            'title' => 'Membangun Web Profile dan Pemesanan Online untuk UMKM Crazyfans Tegal',
-            'excerpt' => 'Cerita proyek PPM semester 5 membantu UMKM sablon kaos Crazyfans Tegal memiliki katalog digital dan alur pemesanan online langsung lewat web.',
-            'tag' => 'PPM',
-            'reading_time' => 4,
-            'published_at' => now()->subDays(12),
-            'is_published' => true,
-            'body' => <<<'MD'
+        $posts = [
+            [
+                'slug' => 'web-profile-pemesanan-online-crazyfans-tegal',
+                'title' => 'Web Profile & Pemesanan Online — UMKM Crazyfans Tegal',
+                'excerpt' => 'Proyek PPM semester 5 membantu UMKM sablon kaos Crazyfans Tegal memiliki katalog digital dan fitur pemesanan online langsung lewat web.',
+                'tag' => 'PPM',
+                'reading_time' => 4,
+                'published_at' => now()->subDays(25),
+                'body' => <<<'MD'
 ## Latar Belakang
 
-Pada kegiatan **PPM (Pengabdian Pada Masyarakat) semester 5**, saya bersama tim membangun website profile untuk **Crazyfans Tegal**, sebuah UMKM jasa sablon kaos. Sebelumnya, pelanggan baru harus datang langsung ke toko atau bertanya lewat chat satu per satu untuk melihat katalog dan memesan.
+Pada kegiatan **PPM (Pengabdian Pada Masyarakat) semester 5**, saya bersama tim membuat website profile untuk **Crazyfans Tegal**, sebuah UMKM jasa sablon kaos. Sebelumnya, calon pelanggan harus datang langsung ke toko atau bertanya satu per satu lewat chat untuk melihat layanan dan melakukan pemesanan.
 
-## Solusi yang Dibangun
+## Fitur Utama
 
-Kami merancang website yang fokus pada dua kebutuhan utama mitra:
+- **Profil & katalog layanan** yang responsif sehingga mudah diakses dari HP maupun desktop.
+- **Pemesanan online lewat web** agar pelanggan di luar area atau yang tidak sempat datang langsung tetap bisa melakukan order secara terstruktur.
+- **Pengelolaan data dinamis** berbasis Laravel dan MySQL.
 
-1. **Profil & katalog layanan** yang responsif agar calon pelanggan bisa mengenal Crazyfans dan melihat pilihan sablon dengan mudah dari HP maupun desktop.
-2. **Pemesanan online lewat web** sehingga pelanggan yang berada di luar area atau tidak sempat datang langsung ke toko tetap bisa melakukan order secara terstruktur.
+## Stack Teknologi
 
-## Pendekatan Teknis
+- Laravel & PHP
+- MySQL
+- Blade & Tailwind CSS
 
-- **Backend**: Laravel & MySQL untuk mengelola data layanan, katalog, dan pesanan secara dinamis.
-- **Frontend**: Blade & Tailwind CSS dengan tata letak sederhana agar mudah dipahami oleh pelanggan UMKM.
-- **Responsivitas**: Diutamakan nyaman dibuka lewat layar ponsel karena mayoritas pelanggan mengakses dari perangkat mobile.
+## Pelajaran Utama
 
-## Hal yang Dipelajari
-
-Mengerjakan proyek untuk UMKM nyata mengajarkan bahwa fitur yang paling berguna bukan yang paling rumit, melainkan alur yang jelas dari melihat layanan sampai mengirim pesanan. Komunikasi rutin dengan pemilik usaha juga membantu memastikan istilah dan tampilan di web sesuai kebutuhan sehari-hari mereka.
+Mengerjakan proyek langsung untuk UMKM membuat saya lebih memahami pentingnya alur yang sederhana dan jelas bagi pengguna non-teknis—mulai dari melihat pilihan sablon hingga mengirim pesanan.
 MD,
-        ]);
+            ],
+            [
+                'slug' => 'web-marketplace-laravel',
+                'title' => 'Web Marketplace — Pengalaman Membangun Katalog & Transaksi',
+                'excerpt' => 'Catatan pengembangan web marketplace saat magang di IT Solution: pengelolaan katalog produk, pencarian, dan alur transaksi.',
+                'tag' => 'Internship',
+                'reading_time' => 4,
+                'published_at' => now()->subDays(18),
+                'body' => <<<'MD'
+## Tentang Proyek
 
-        Post::create([
-            'slug' => 'catatan-magang-marketplace-pos-kajian-hris',
-            'title' => 'Dari Marketplace hingga HRIS: Catatan Membangun Beragam Sistem Web Saat Magang',
-            'excerpt' => 'Pengalaman dan pelajaran teknis selama magang mengerjakan web marketplace, POS, sistem kajian, dan HRIS berbasis web.',
-            'tag' => 'Internship',
-            'reading_time' => 5,
-            'published_at' => now()->subDays(3),
-            'is_published' => true,
-            'body' => <<<'MD'
-## Gambaran Umum
+**Web Marketplace** merupakan salah satu sistem web yang saya kerjakan selama magang di **IT Solution (Sleman, Yogyakarta)**. Fokus utamanya adalah menyediakan platform jual beli online dengan struktur katalog produk dan alur transaksi yang rapi.
 
-Selama menjalani magang di **IT Solution (Sleman, Yogyakarta)**, saya berkesempatan terlibat dalam pengembangan beberapa jenis sistem web sekaligus:
+## Bagian yang Dikerjakan
 
-1. **Web Marketplace** — alur katalog produk, pencarian, dan transaksi antar pengguna.
-2. **Point of Sales (POS)** — pencatatan transaksi kasir, manajemen stok, dan perhitungan total secara cepat.
-3. **Kajian System** — informasi jadwal kajian dan pencarian lokasi tempat kajian terdekat dari posisi pengguna.
-4. **HRIS System** — pengelolaan data karyawan, absensi, dan kebutuhan administrasi sumber daya manusia.
+- **Katalog & detail produk** dengan tampilan responsif agar nyaman dilihat di desktop maupun mobile.
+- **Pencarian & filter** untuk memudahkan pengguna menemukan produk yang dibutuhkan.
+- **Alur keranjang & transaksi** yang terhubung langsung dengan database relasional.
 
-## Perbedaan Tantangan Tiap Sistem
+## Stack Teknologi
 
-Meskipun dibangun dengan stack web yang mirip, setiap sistem punya prioritas berbeda:
+- Laravel & PHP
+- MySQL
+- Blade & Tailwind CSS
 
-- Pada **Marketplace** dan **POS**, konsistensi data transaksi, harga, dan stok menjadi hal utama.
-- Pada **Kajian System**, pengalaman mencari jadwal dan lokasi terdekat harus ringan dan mudah diakses dari ponsel.
-- Pada **HRIS**, kerapian struktur tabel, hak akses pengguna, dan kemudahan pembacaan data rekap sangat menentukan kenyamanan tim admin.
+## Pelajaran Utama
 
-## Contoh Logika Jarak Lokasi (Kajian System)
+Di proyek marketplace, konsistensi data antara harga, jumlah stok, dan status transaksi sangat krusial. Merancang relasi tabel yang bersih sejak awal sangat membantu saat fitur berkembang.
+MD,
+            ],
+            [
+                'slug' => 'sistem-pos-web-laravel',
+                'title' => 'Point of Sales (POS) — Sistem Kasir Berbasis Web',
+                'excerpt' => 'Catatan membangun aplikasi kasir (POS) berbasis web saat magang untuk mempercepat pencatatan transaksi dan pembaruan stok.',
+                'tag' => 'Internship',
+                'reading_time' => 4,
+                'published_at' => now()->subDays(12),
+                'body' => <<<'MD'
+## Tentang Proyek
 
-Untuk menampilkan tempat kajian terdekat berdasarkan koordinat pengguna dan lokasi kajian, kita bisa menghitung jarak dengan formula Haversine:
+Selain marketplace, saya juga membangun sistem **Point of Sales (POS)** berbasis web selama magang di **IT Solution**. Sistem ini dirancang untuk membantu operator kasir mencatat penjualan harian dengan cepat dan akurat.
+
+## Fitur Utama
+
+- **Antarmuka kasir yang ringan** dan fokus pada kecepatan input transaksi.
+- **Keranjang belanja & hitung otomatis** untuk total harga, diskon, dan kembalian.
+- **Manajemen produk & stok** yang langsung terhubung ke database sehingga ketersediaan barang selalu terbarui.
+- **Riwayat transaksi** untuk memudahkan rekap penjualan.
+
+## Stack Teknologi
+
+- Laravel & PHP
+- MySQL
+- Blade, Alpine.js & Tailwind CSS
+
+## Pelajaran Utama
+
+Untuk aplikasi kasir, antarmuka yang minim klik dan responsif sangat menentukan kenyamanan pengguna. Penanganan validasi stok sebelum transaksi disimpan juga penting agar tidak terjadi selisih data.
+MD,
+            ],
+            [
+                'slug' => 'sistem-kajian-lokasi-terdekat-laravel',
+                'title' => 'Kajian System — Jadwal & Pencari Lokasi Kajian Terdekat',
+                'excerpt' => 'Membangun sistem informasi kajian berbasis Laravel dengan fitur jadwal dan pencarian tempat kajian terdekat dari posisi pengguna.',
+                'tag' => 'Internship',
+                'reading_time' => 4,
+                'published_at' => now()->subDays(7),
+                'body' => <<<'MD'
+## Tentang Proyek
+
+**Kajian System** adalah aplikasi web berbasis Laravel yang saya kerjakan saat magang di **IT Solution (Sleman, Yogyakarta)**. Tujuannya membantu pengguna melihat jadwal kajian terbaru sekaligus menemukan lokasi kajian terdekat dari posisi mereka.
+
+## Fitur Utama
+
+- **Daftar jadwal kajian** yang terstruktur dan mudah dibaca di layar ponsel.
+- **Pencarian lokasi terdekat** berdasarkan koordinat pengguna dan lokasi tempat kajian.
+- **Manajemen jadwal & lokasi** dari sisi admin.
+
+## Contoh Perhitungan Jarak (Haversine)
+
+Untuk mengurutkan lokasi kajian dari yang paling dekat, jarak dihitung menggunakan formula Haversine:
 
 ```php
 $distance = 6371 * acos(
@@ -697,9 +746,43 @@ $distance = 6371 * acos(
 
 ## Pelajaran Utama
 
-Mengerjakan empat domain aplikasi yang berbeda dalam satu periode magang membuat saya lebih terbiasa membaca kebutuhan bisnis sebelum menulis kode, merancang relasi database yang rapi, serta menjaga tampilan antarmuka tetap konsisten dan responsif.
+Perlu selalu menyiapkan *fallback* tampilan yang tetap berguna ketika pengguna belum atau menolak memberikan izin lokasi di browser.
 MD,
-        ]);
+            ],
+            [
+                'slug' => 'sistem-hris-web-laravel',
+                'title' => 'HRIS System — Pengelolaan Data Karyawan Berbasis Web',
+                'excerpt' => 'Pengembangan sistem Human Resource Information System (HRIS) berbasis web saat magang untuk mendukung administrasi data karyawan.',
+                'tag' => 'Internship',
+                'reading_time' => 4,
+                'published_at' => now()->subDays(2),
+                'body' => <<<'MD'
+## Tentang Proyek
+
+**HRIS (Human Resource Information System)** adalah salah satu proyek sistem web yang saya kerjakan selama magang di **IT Solution (Sleman, Yogyakarta)** untuk membantu pengelolaan data dan administrasi sumber daya manusia secara terpusat.
+
+## Fokus Pengembangan
+
+- **Manajemen data karyawan** dalam satu sistem terstruktur.
+- **Pencatatan kehadiran & administrasi** agar mudah dipantau dan direkap.
+- **Antarmuka tabel dan form yang rapi** sehingga memudahkan tim admin bekerja sehari-hari.
+
+## Stack Teknologi
+
+- Laravel & PHP
+- MySQL
+- Blade & Tailwind CSS
+
+## Pelajaran Utama
+
+Di sistem internal seperti HRIS, kerapian struktur database, validasi form, dan kejelasan pembagian hak akses jauh lebih penting dibanding efek visual yang berlebihan.
+MD,
+            ],
+        ];
+
+        foreach ($posts as $post) {
+            Post::create(array_merge($post, ['is_published' => true]));
+        }
 
         Link::query()->delete();
 

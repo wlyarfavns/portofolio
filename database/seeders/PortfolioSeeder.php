@@ -23,9 +23,9 @@ class PortfolioSeeder extends Seeder
                 'name' => 'Willy Arif Avines',
                 'handle' => 'willy.dev',
                 'role' => 'Web/Apps Developer',
-                'graduation_label' => 'Class of 2027',
+                'graduation_label' => '2023 — 2027',
                 'avatar' => ImageProcessor::toWebp('profile/avatar.jpg', 400, 86),
-                'summary' => "Hey there! I'm Willy — an Informatics Engineering student at Universitas Harkat Negeri (Class of 2027) who genuinely enjoys turning ideas into clean, working web and mobile apps.\n\nMost of my hands-on time goes into Laravel and Flutter. I've built an online ordering site for a local screen-printing shop (Crazyfans Tegal) for our PPM project, shipped real systems during my internship in Sleman — Marketplace, POS, Kajian locator, and a multi-role HRIS — plus apps like Simpul and Mbege with AI features baked in.\n\nWhen I'm not chasing bugs or slicing UI from Figma, you'll probably find me behind a camera or exploring new tech. Always down for an internship, junior dev role, or cool collab — let's build something great!",
+                'summary' => "Hey there! I'm Willy — an Informatics Engineering student at Universitas Harkat Negeri (2023 batch, graduating in 2027) who genuinely enjoys turning ideas into clean, working web and mobile apps.\n\nMost of my hands-on time goes into Laravel and Flutter. I've built an online ordering site for a local screen-printing shop (Crazyfans Tegal) for our PPM project, shipped real systems during my internship in Sleman — Marketplace, POS, Kajian locator, and a multi-role HRIS — plus apps like Simpul and Mbege with AI features baked in.\n\nWhen I'm not chasing bugs or slicing UI from Figma, you'll probably find me behind a camera or exploring new tech. Always down for an internship, junior dev role, or cool collab — let's build something great!",
                 'city' => 'Tegal, Jawa Tengah, Indonesia',
                 'email' => 'willyarifavines25@gmail.com',
                 'phone' => '081997061759',
@@ -115,7 +115,7 @@ class PortfolioSeeder extends Seeder
         Education::create([
             'institution' => 'Universitas Harkat Negeri',
             'degree' => 'Sarjana Terapan Teknik Informatika (D4)',
-            'period' => 'September 2023 — Sekarang',
+            'period' => 'September 2023 — 2027 (Expected)',
             'gpa' => '3.48 / 4.0',
             'notes' => 'Focused on Front-End Mobile & Web development, REST API integration, and AI-assisted applications.',
             'coursework' => [

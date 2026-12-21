@@ -20,9 +20,8 @@
             class="mx-auto max-w-[420px] font-mono"
         >
             <div class="mb-8">
-                <h1 class="text-[20px] font-semibold text-[var(--fg)] flex items-center gap-2">
-                    <span>{{ $profile->name ?? 'Willy Arif Avines' }}</span>
-                    <span class="inline-block h-4 w-2 bg-[var(--accent)] animate-pulse" aria-hidden="true"></span>
+                <h1 class="text-[20px] font-semibold text-[var(--fg)]">
+                    {{ $profile->name ?? 'Willy Arif Avines' }}
                 </h1>
                 <p class="mt-1 text-[13px] text-[var(--muted)]">
                     {{ $profile->role ?? 'Web Developer (Laravel)' }}

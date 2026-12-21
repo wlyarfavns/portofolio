@@ -379,25 +379,20 @@
         </x-block>
     @endif
 
-    {{-- SKILLS BLOCK (Honest labels, no percentage bars) --}}
+    {{-- SKILLS BLOCK --}}
     @if($skillsByGroup->isNotEmpty())
         <x-hatch-divider />
         <x-block>
-            <x-section-title title="Skills" meta="Honest stack" />
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <x-section-title title="Skills" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 @foreach($skillsByGroup as $groupName => $items)
-                    <div class="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-3.5">
-                        <h3 class="font-mono text-[12px] uppercase tracking-wider text-[var(--muted)] mb-2.5">{{ $groupName }}</h3>
-                        <ul class="space-y-2">
+                    <div class="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-4">
+                        <h3 class="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)] mb-3">{{ $groupName }}</h3>
+                        <div class="flex flex-wrap gap-1.5">
                             @foreach($items as $skill)
-                                <li class="flex items-center justify-between gap-2 text-[13px]">
-                                    <span class="font-medium text-[var(--fg)]">{{ $skill->name }}</span>
-                                    <span class="font-mono text-[11px] {{ $skill->status === 'Used in project' ? 'text-[var(--accent)]' : 'text-[var(--muted)]' }}">
-                                        {{ $skill->status }}
-                                    </span>
-                                </li>
+                                <x-chip class="text-[var(--fg)]">{{ $skill->name }}</x-chip>
                             @endforeach
-                        </ul>
+                        </div>
                     </div>
                 @endforeach
             </div>

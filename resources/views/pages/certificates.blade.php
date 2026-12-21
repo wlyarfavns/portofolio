@@ -93,27 +93,29 @@
                         </button>
                     @endforeach
 
-                    <select
-                        x-model="issuer"
-                        aria-label="Filter by issuer"
-                        class="ml-auto rounded-[6px] border border-[var(--border)] bg-[var(--surface)] px-2 py-1 font-mono text-[11px] text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
-                    >
-                        <option value="all">All issuers</option>
-                        <template x-for="iss in uniqueIssuers" :key="iss">
-                            <option :value="iss" x-text="iss"></option>
-                        </template>
-                    </select>
+                    <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto sm:ml-auto pt-1 sm:pt-0">
+                        <select
+                            x-model="issuer"
+                            aria-label="Filter by issuer"
+                            class="w-full sm:w-auto max-w-full min-h-[38px] sm:min-h-0 truncate rounded-[6px] border border-[var(--border)] bg-[var(--surface)] px-2 py-1.5 sm:py-1 font-mono text-[11px] text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
+                        >
+                            <option value="all">All issuers</option>
+                            <template x-for="iss in uniqueIssuers" :key="iss">
+                                <option :value="iss" x-text="iss"></option>
+                            </template>
+                        </select>
 
-                    <select
-                        x-model="year"
-                        aria-label="Filter by year"
-                        class="rounded-[6px] border border-[var(--border)] bg-[var(--surface)] px-2 py-1 font-mono text-[11px] text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
-                    >
-                        <option value="all">All years</option>
-                        <template x-for="yr in uniqueYears" :key="yr">
-                            <option :value="String(yr)" x-text="yr"></option>
-                        </template>
-                    </select>
+                        <select
+                            x-model="year"
+                            aria-label="Filter by year"
+                            class="w-full sm:w-auto min-h-[38px] sm:min-h-0 rounded-[6px] border border-[var(--border)] bg-[var(--surface)] px-2 py-1.5 sm:py-1 font-mono text-[11px] text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
+                        >
+                            <option value="all">All years</option>
+                            <template x-for="yr in uniqueYears" :key="yr">
+                                <option :value="String(yr)" x-text="yr"></option>
+                            </template>
+                        </select>
+                    </div>
                 </div>
             </div>
         </x-block>

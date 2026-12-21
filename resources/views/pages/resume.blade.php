@@ -40,36 +40,33 @@
         @endphp
 
         @if($hasRenderedPages)
-            <div class="relative mt-6 space-y-4">
-                @if($profile?->resume_pdf)
-                    <a
-                        href="{{ '/media/' . ltrim($profile->resume_pdf, '/') }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title="Open PDF in new tab"
-                        aria-label="Open PDF in new tab"
-                        class="sticky top-18 float-right z-20 m-3 inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-white/15 bg-[#27272A]/90 text-white shadow-lg backdrop-blur-sm hover:bg-[#3F3F46] transition-colors"
-                    >
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M15 3h6v6"/>
-                            <path d="M10 14 21 3"/>
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                        </svg>
-                    </a>
-                @endif
-
-                <div class="space-y-4 clear-none">
-                    @foreach($renderedPages as $pageNumber)
-                        <div class="overflow-hidden rounded-[4px] border border-[var(--border)] bg-white shadow-sm">
-                            <img
-                                src="{{ '/media/resume/page-' . $pageNumber . '.webp' }}"
-                                alt="CV {{ $profile->name ?? 'Willy Arif Avines' }} - Page {{ $pageNumber }}"
-                                @if($pageNumber > 1) loading="lazy" @endif
-                                class="block w-full h-auto"
+            <div class="mt-6 space-y-4">
+                @foreach($renderedPages as $pageNumber)
+                    <div class="relative overflow-hidden rounded-[4px] border border-[var(--border)] bg-white shadow-sm">
+                        @if($loop->first && $profile?->resume_pdf)
+                            <a
+                                href="{{ '/media/' . ltrim($profile->resume_pdf, '/') }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                title="Open PDF in new tab"
+                                aria-label="Open PDF in new tab"
+                                class="absolute top-2.5 right-2.5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-white/15 bg-[#27272A]/90 text-white shadow-lg backdrop-blur-sm hover:bg-[#3F3F46] transition-colors"
                             >
-                        </div>
-                    @endforeach
-                </div>
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M15 3h6v6"/>
+                                    <path d="M10 14 21 3"/>
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                </svg>
+                            </a>
+                        @endif
+                        <img
+                            src="{{ '/media/resume/page-' . $pageNumber . '.webp' }}"
+                            alt="CV {{ $profile->name ?? 'Willy Arif Avines' }} - Page {{ $pageNumber }}"
+                            @if($pageNumber > 1) loading="lazy" @endif
+                            class="block w-full h-auto"
+                        >
+                    </div>
+                @endforeach
             </div>
         @elseif($profile?->resume_pdf)
             <div class="mt-6 overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--surface)]">

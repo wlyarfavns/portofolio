@@ -47,8 +47,8 @@ class PortfolioSeeder extends Seeder
                 'period' => '2026 — Present',
                 'started_at' => '2026-01-01',
                 'ended_at' => null,
-                'summary' => 'Sleman, Yogyakarta. Built a Laravel-based kajian information system featuring study schedules and nearest kajian venue discovery based on the user\'s location.',
-                'contribution' => 'Designed database schema, implemented schedule management, and built location-aware nearest-venue filtering in Laravel.',
+                'summary' => 'Sleman, Yogyakarta. Built multiple Laravel web applications including a Marketplace platform, Point of Sales (POS), Kajian System (schedule & nearest venue), and HRIS System.',
+                'contribution' => 'Contributed to database schema design, feature development, and responsive Blade/Tailwind interfaces across marketplace, POS, kajian, and HRIS modules.',
                 'tech' => ['Laravel', 'PHP', 'MySQL', 'Blade', 'Tailwind CSS'],
                 'is_current' => true,
                 'sort_order' => 1,
@@ -622,23 +622,69 @@ class PortfolioSeeder extends Seeder
             );
         }
 
-        Post::updateOrCreate(
-            ['slug' => 'placeholder-building-kajian-locator-with-laravel'],
-            [
-                'title' => 'PLACEHOLDER: Membangun Pencari Lokasi Kajian Terdekat dengan Laravel',
-                'excerpt' => 'Catatan teknis merancang skema jadwal kajian dan perhitungan jarak lokasi terdekat di Laravel selama magang.',
-                'tag' => 'Laravel',
-                'reading_time' => 4,
-                'published_at' => now()->subDays(5),
-                'is_published' => true,
-                'body' => <<<'MD'
-## Konteks Masalah
+        Post::query()->delete();
 
-Saat membangun sistem informasi kajian di **IT Solution (Sleman, Yogyakarta)**, pengguna membutuhkan dua hal utama: jadwal kajian yang terstruktur dan kemampuan menemukan lokasi kajian terdekat dari posisi mereka saat ini.
+        Post::create([
+            'slug' => 'web-profile-pemesanan-online-crazyfans-tegal',
+            'title' => 'Membangun Web Profile dan Pemesanan Online untuk UMKM Crazyfans Tegal',
+            'excerpt' => 'Cerita proyek PPM semester 5 membantu UMKM sablon kaos Crazyfans Tegal memiliki katalog digital dan alur pemesanan online langsung lewat web.',
+            'tag' => 'PPM',
+            'reading_time' => 4,
+            'published_at' => now()->subDays(12),
+            'is_published' => true,
+            'body' => <<<'MD'
+## Latar Belakang
 
-## Pendekatan Skema & Query
+Pada kegiatan **PPM (Pengabdian Pada Masyarakat) semester 5**, saya bersama tim membangun website profile untuk **Crazyfans Tegal**, sebuah UMKM jasa sablon kaos. Sebelumnya, pelanggan baru harus datang langsung ke toko atau bertanya lewat chat satu per satu untuk melihat katalog dan memesan.
 
-Kita menyimpan koordinat `latitude` dan `longitude` pada tabel lokasi kajian, lalu menghitung jarak menggunakan formula Haversine langsung di query atau collection saat dataset masih berukuran menengah.
+## Solusi yang Dibangun
+
+Kami merancang website yang fokus pada dua kebutuhan utama mitra:
+
+1. **Profil & katalog layanan** yang responsif agar calon pelanggan bisa mengenal Crazyfans dan melihat pilihan sablon dengan mudah dari HP maupun desktop.
+2. **Pemesanan online lewat web** sehingga pelanggan yang berada di luar area atau tidak sempat datang langsung ke toko tetap bisa melakukan order secara terstruktur.
+
+## Pendekatan Teknis
+
+- **Backend**: Laravel & MySQL untuk mengelola data layanan, katalog, dan pesanan secara dinamis.
+- **Frontend**: Blade & Tailwind CSS dengan tata letak sederhana agar mudah dipahami oleh pelanggan UMKM.
+- **Responsivitas**: Diutamakan nyaman dibuka lewat layar ponsel karena mayoritas pelanggan mengakses dari perangkat mobile.
+
+## Hal yang Dipelajari
+
+Mengerjakan proyek untuk UMKM nyata mengajarkan bahwa fitur yang paling berguna bukan yang paling rumit, melainkan alur yang jelas dari melihat layanan sampai mengirim pesanan. Komunikasi rutin dengan pemilik usaha juga membantu memastikan istilah dan tampilan di web sesuai kebutuhan sehari-hari mereka.
+MD,
+        ]);
+
+        Post::create([
+            'slug' => 'catatan-magang-marketplace-pos-kajian-hris',
+            'title' => 'Dari Marketplace hingga HRIS: Catatan Membangun Beragam Sistem Web Saat Magang',
+            'excerpt' => 'Pengalaman dan pelajaran teknis selama magang mengerjakan web marketplace, POS, sistem kajian, dan HRIS berbasis web.',
+            'tag' => 'Internship',
+            'reading_time' => 5,
+            'published_at' => now()->subDays(3),
+            'is_published' => true,
+            'body' => <<<'MD'
+## Gambaran Umum
+
+Selama menjalani magang di **IT Solution (Sleman, Yogyakarta)**, saya berkesempatan terlibat dalam pengembangan beberapa jenis sistem web sekaligus:
+
+1. **Web Marketplace** — alur katalog produk, pencarian, dan transaksi antar pengguna.
+2. **Point of Sales (POS)** — pencatatan transaksi kasir, manajemen stok, dan perhitungan total secara cepat.
+3. **Kajian System** — informasi jadwal kajian dan pencarian lokasi tempat kajian terdekat dari posisi pengguna.
+4. **HRIS System** — pengelolaan data karyawan, absensi, dan kebutuhan administrasi sumber daya manusia.
+
+## Perbedaan Tantangan Tiap Sistem
+
+Meskipun dibangun dengan stack web yang mirip, setiap sistem punya prioritas berbeda:
+
+- Pada **Marketplace** dan **POS**, konsistensi data transaksi, harga, dan stok menjadi hal utama.
+- Pada **Kajian System**, pengalaman mencari jadwal dan lokasi terdekat harus ringan dan mudah diakses dari ponsel.
+- Pada **HRIS**, kerapian struktur tabel, hak akses pengguna, dan kemudahan pembacaan data rekap sangat menentukan kenyamanan tim admin.
+
+## Contoh Logika Jarak Lokasi (Kajian System)
+
+Untuk menampilkan tempat kajian terdekat berdasarkan koordinat pengguna dan lokasi kajian, kita bisa menghitung jarak dengan formula Haversine:
 
 ```php
 $distance = 6371 * acos(
@@ -651,14 +697,9 @@ $distance = 6371 * acos(
 
 ## Pelajaran Utama
 
-1. Validasi input koordinat dan fallback ketika pengguna menolak izin lokasi browser.
-2. Indeks kolom tanggal jadwal agar query halaman utama tetap cepat.
-3. Pisahkan logika perhitungan jarak ke class helper agar mudah diuji dengan Pest.
-
-> Catatan: Ini adalah tulisan placeholder awal. Ganti atau tambah tulisan baru melalui panel admin `/admin`.
+Mengerjakan empat domain aplikasi yang berbeda dalam satu periode magang membuat saya lebih terbiasa membaca kebutuhan bisnis sebelum menulis kode, merancang relasi database yang rapi, serta menjaga tampilan antarmuka tetap konsisten dan responsif.
 MD,
-            ]
-        );
+        ]);
 
         Link::query()->delete();
 

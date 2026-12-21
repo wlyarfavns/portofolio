@@ -15,6 +15,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 
 class PortfolioController extends Controller
@@ -68,6 +69,27 @@ class PortfolioController extends Controller
             'from' => $validated['email'],
             'name' => $validated['name'],
         ]);
+
+        $recipient = Profile::first()?->email ?? config('mail.from.address');
+        if ($recipient) {
+            try {
+                Mail::raw(
+                    "Pesan baru dari portofolio:\n\n".
+                    "Nama: {$validated['name']}\n".
+                    "Email: {$validated['email']}\n\n".
+                    "Pesan:\n{$validated['message']}",
+                    function ($message) use ($recipient, $validated) {
+                        $message->to($recipient)
+                            ->replyTo($validated['email'], $validated['name'])
+                            ->subject("Pesan Portofolio dari {$validated['name']}");
+                    }
+                );
+            } catch (\Throwable $e) {
+                Log::warning('Failed to send contact email notification', [
+                    'error' => $e->getMessage(),
+                ]);
+            }
+        }
 
         if ($request->wantsJson()) {
             return response()->json([

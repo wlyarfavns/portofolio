@@ -13,6 +13,7 @@ use App\Models\Skill;
 use App\Support\ImageProcessor;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -25,10 +26,18 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        if ($this->app->environment('production')) {
+            URL::forceScheme('https');
+        }
+
         View::composer('layouts.app', function ($view) {
             $siteProfile = null;
-            if (Schema::hasTable('profiles')) {
-                $siteProfile = once(fn () => Profile::first());
+            try {
+                if (Schema::hasTable('profiles')) {
+                    $siteProfile = once(fn () => Profile::first());
+                }
+            } catch (\Throwable) {
+                $siteProfile = null;
             }
             $view->with('siteProfile', $siteProfile);
         });

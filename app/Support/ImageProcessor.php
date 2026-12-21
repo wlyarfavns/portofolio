@@ -22,6 +22,10 @@ class ImageProcessor
         }
 
         $fullPath = $disk->path($relativePath);
+        if (! is_writable(dirname($fullPath))) {
+            return $relativePath;
+        }
+
         $ext = strtolower(pathinfo($fullPath, PATHINFO_EXTENSION));
         if ($ext === 'webp') {
             return $relativePath;
@@ -54,7 +58,6 @@ class ImageProcessor
             imagealphablending($resized, false);
             imagesavealpha($resized, true);
             imagecopyresampled($resized, $source, 0, 0, 0, 0, $newW, $newH, $origW, $origH);
-            imagedestroy($source);
             $source = $resized;
         } else {
             imagepalettetotruecolor($source);
@@ -65,7 +68,6 @@ class ImageProcessor
         $webpRelative = preg_replace('/\.[^.]+$/', '.webp', $relativePath);
         $webpFull = $disk->path($webpRelative);
         imagewebp($source, $webpFull, $quality);
-        imagedestroy($source);
 
         if ($webpRelative !== $relativePath && $disk->exists($webpRelative)) {
             $disk->delete($relativePath);

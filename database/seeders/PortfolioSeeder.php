@@ -859,13 +859,12 @@ MD,
         $links = [
             ['label' => 'github', 'url' => 'https://github.com/wlyarfavns', 'group' => 'primary', 'handle' => '@wlyarfavns', 'sort_order' => 1],
             ['label' => 'instagram', 'url' => 'https://www.instagram.com/willyarfavns/', 'group' => 'primary', 'handle' => '@willyarfavns', 'sort_order' => 2],
-            ['label' => 'linkedin', 'url' => 'https://linkedin.com/in/placeholder-willy', 'group' => 'primary', 'handle' => 'PLACEHOLDER', 'sort_order' => 3],
-            ['label' => 'portfolio', 'url' => '/', 'group' => 'primary', 'handle' => 'willy.dev', 'sort_order' => 4],
-            ['label' => 'resume', 'url' => '/resume', 'group' => 'primary', 'handle' => 'pdf', 'sort_order' => 5],
-            ['label' => 'threads', 'url' => 'https://threads.net/@placeholder', 'group' => 'secondary', 'handle' => null, 'sort_order' => 6],
-            ['label' => 'youtube', 'url' => 'https://youtube.com/@placeholder', 'group' => 'secondary', 'handle' => null, 'sort_order' => 7],
-            ['label' => 'mail', 'url' => 'mailto:willyarifavines25@gmail.com', 'group' => 'secondary', 'handle' => null, 'sort_order' => 8],
-            ['label' => 'whatsapp', 'url' => 'https://wa.me/6281997061759', 'group' => 'secondary', 'handle' => null, 'sort_order' => 9],
+            ['label' => 'portfolio', 'url' => '/', 'group' => 'primary', 'handle' => 'willy.dev', 'sort_order' => 3],
+            ['label' => 'resume', 'url' => '/resume', 'group' => 'primary', 'handle' => 'pdf', 'sort_order' => 4],
+            ['label' => 'threads', 'url' => 'https://threads.net/@placeholder', 'group' => 'secondary', 'handle' => null, 'sort_order' => 5],
+            ['label' => 'youtube', 'url' => 'https://youtube.com/@placeholder', 'group' => 'secondary', 'handle' => null, 'sort_order' => 6],
+            ['label' => 'mail', 'url' => 'mailto:willyarifavines25@gmail.com', 'group' => 'secondary', 'handle' => null, 'sort_order' => 7],
+            ['label' => 'whatsapp', 'url' => 'https://wa.me/6281997061759', 'group' => 'secondary', 'handle' => null, 'sort_order' => 8],
         ];
 
         foreach ($links as $link) {

@@ -788,6 +788,68 @@ MD,
             ],
         ];
 
+        $posts[] = [
+            'slug' => 'simpul-wedding-planner-flutter',
+            'title' => 'Simpul — Aplikasi Mobile Wedding Planner dengan Face Recognition',
+            'excerpt' => 'Pengembangan antarmuka mobile perencanaan pernikahan menggunakan Flutter, GetX, FastAPI, dan verifikasi Face Recognition.',
+            'tag' => 'Mobile',
+            'reading_time' => 4,
+            'published_at' => now()->subDays(30),
+            'body' => <<<'MD'
+## Tentang Proyek
+
+**Simpul** adalah aplikasi mobile perencanaan pernikahan yang saya kerjakan sebagai **Mobile Front-end Developer**. Aplikasi ini membantu pengguna merencanakan kebutuhan pernikahan dengan antarmuka yang rapi sekaligus dilengkapi lapisan verifikasi keamanan.
+
+## Bagian yang Dikerjakan
+
+- **Pengembangan UI mobile** menggunakan **Flutter** dengan arsitektur *state management* **GetX**.
+- **Integrasi backend FastAPI** untuk menghubungkan tampilan frontend dengan data dan layanan aplikasi.
+- **Fitur Face Recognition** untuk keperluan verifikasi dan keamanan akun pengguna.
+
+## Stack Teknologi
+
+- Flutter & Dart (GetX)
+- Figma
+- FastAPI
+- Face Recognition
+
+## Pelajaran Utama
+
+Menggabungkan alur UI perencanaan yang cukup kompleks dengan fitur verifikasi wajah membuat saya terbiasa mengelola state, validasi respons API, serta menangani kondisi error secara jelas di sisi mobile.
+MD,
+        ];
+
+        $posts[] = [
+            'slug' => 'mbege-pemantauan-makanan-bergizi',
+            'title' => 'Mbege — Aplikasi Pemantauan Makanan Bergizi dengan YOLO & Chatbot NLP',
+            'excerpt' => 'Slicing desain Figma ke Flutter dan integrasi REST API Flask dengan deteksi KTP/Kartu Pelajar (YOLO) serta chatbot NLP.',
+            'tag' => 'Mobile & AI',
+            'reading_time' => 4,
+            'published_at' => now()->subDays(28),
+            'body' => <<<'MD'
+## Tentang Proyek
+
+**Mbege (Pemantauan Program Makanan Bergizi)** adalah proyek aplikasi mobile di mana saya berperan sebagai **Mobile Front-end Developer & AI Integrator**. Fokusnya adalah menghadirkan antarmuka pemantauan gizi yang interaktif sekaligus terhubung dengan layanan AI.
+
+## Bagian yang Dikerjakan
+
+- **Slicing desain UI/UX dari Figma** menjadi komponen **Flutter** yang responsif dan interaktif dengan *state management*.
+- **Integrasi REST API Flask** (dengan **SQLAlchemy** dan **Flask-JWT-Extended**) untuk autentikasi dan pertukaran data.
+- **Integrasi Chatbot NLP** untuk membantu menjawab pertanyaan pengguna langsung dari dalam aplikasi.
+- **Integrasi model Computer Vision (YOLO)** untuk memproses deteksi **KTP atau Kartu Pelajar** saat proses registrasi akun.
+
+## Stack Teknologi
+
+- Flutter & Figma
+- Flask, SQLAlchemy, Flask-JWT-Extended
+- YOLO (Computer Vision) & Chatbot NLP
+
+## Pelajaran Utama
+
+Proyek ini memberi pengalaman langsung menghubungkan aplikasi mobile dengan beberapa layanan AI sekaligus—mulai dari pengiriman file gambar untuk deteksi objek hingga menyajikan respons chatbot secara nyaman di antarmuka pengguna.
+MD,
+        ];
+
         foreach ($posts as $post) {
             Post::create(array_merge($post, ['is_published' => true]));
         }
